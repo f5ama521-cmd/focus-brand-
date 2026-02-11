@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOCUS | brand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0f0f0f;
+            color: #ffffff;
+        }
+        .brand-font {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+        }
+        .glass-nav {
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        .product-card:hover .add-btn {
+            background-color: #ffffff;
+            color: #000000;
+        }
+        
+       
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        
+       
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    
+    <nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <h1 class="text-3xl font-bold brand-font text-white tracking-widest">FOCUS<span class="text-red-600">.</span></h1>
+                </div>
+                
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i data-lucide="shopping-bag" class="w-7 h-7 text-gray-300 hover:text-white transition"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center transform scale-0 transition-transform duration-200">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="relative h-[70vh] flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Focus Brand" class="w-full h-full object-cover opacity-40 grayscale">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 fade-in">
+            <h2 class="text-5xl md:text-7xl font-bold brand-font mb-4">STAY FOCUSED</h2>
+            <p class="text-gray-300 text-lg md:text-xl mb-8 max-w-2xl mx-auto">أناقة الشارع بلمسة عصرية. خامات عالية الجودة وتصاميم تليق بك.</p>
+            <a href="#products" class="bg-white text-black px-8 py-3 font-bold rounded-full hover:bg-gray-200 transition duration-300 inline-flex items-center gap-2">
+                تسوق الآن <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="max-w-7xl mx-auto px-4 py-20">
+        <div class="flex items-center gap-4 mb-12">
+            <div class="h-1 w-12 bg-red-600"></div>
+            <h3 class="text-3xl font-bold text-white">المجموعة الجديدة</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Product 1: Black Hoodie -->
+            <div class="product-card group relative bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800">
+                <div class="image-container aspect-[3/4] overflow-hidden bg-zinc-800">
+                    <img src="WhatsApp Image 2026-02-11 at 11.58.45 PM.jpeg" alt="هودي أسود" class="product-img w-full h-full object-cover transition duration-700 ease-in-out">
+                    <div class="absolute top-4 right-4 bg-black/70 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">الأكثر مبيعاً</div>
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-bold mb-1">هودي أسود فاخر</h4>
+                    <p class="text-gray-400 text-sm mb-4">Black Hoodie Premium</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold">650 ج.م</span>
+                        <button onclick="addToCart(1, 'هودي أسود فاخر', 650)" class="add-btn bg-zinc-800 text-white w-10 h-10 rounded-full flex items-center justify-center transition border border-zinc-700">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2: Grey Hoodie -->
+            <div class="product-card group relative bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800">
+                <div class="image-container aspect-[3/4] overflow-hidden bg-zinc-800">
+                    <img src="WhatsApp Image 2026-02-11 at 11.52.29 PM.jpeg" alt="هودي رصاصي" class="product-img w-full h-full object-cover transition duration-700 ease-in-out">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-bold mb-1">هودي رصاصي</h4>
+                    <p class="text-gray-400 text-sm mb-4">Grey Hoodie Classic</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold">650 ج.م</span>
+                        <button onclick="addToCart(2, 'هودي رصاصي', 650)" class="add-btn bg-zinc-800 text-white w-10 h-10 rounded-full flex items-center justify-center transition border border-zinc-700">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+      
+            <div class="product-card group relative bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800">
+                <div class="image-container aspect-[3/4] overflow-hidden bg-zinc-800">
+                    <img src="WhatsApp Image 2026-02-12 at 12.19.42 AM.jpeg" alt="سويت بانتس أسود" class="product-img w-full h-full object-cover transition duration-700 ease-in-out">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-bold mb-1">سويت بانتس أسود</h4>
+                    <p class="text-gray-400 text-sm mb-4">Black Sweatpants</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold">450 ج.م</span>
+                        <button onclick="addToCart(3, 'سويت بانتس أسود', 450)" class="add-btn bg-zinc-800 text-white w-10 h-10 rounded-full flex items-center justify-center transition border border-zinc-700">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4: Grey Sweatpants -->
+            <div class="product-card group relative bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800">
+                <div class="image-container aspect-[3/4] overflow-hidden bg-zinc-800">
+                    <img src="WhatsApp Image 2026-02-12 at 12.22.14 AM.jpeg" alt="سويت بانتس رصاصي" class="product-img w-full h-full object-cover transition duration-700 ease-in-out">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-bold mb-1">سويت بانتس رصاصي</h4>
+                    <p class="text-gray-400 text-sm mb-4">Grey Sweatpants</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold">450 ج.م</span>
+                        <button onclick="addToCart(4, 'سويت بانتس رصاصي', 450)" class="add-btn bg-zinc-800 text-white w-10 h-10 rounded-full flex items-center justify-center transition border border-zinc-700">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-zinc-800 bg-black py-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold brand-font mb-4">FOCUS</h2>
+            <p class="text-gray-500 mb-6">نصنع الجودة، لتصنع أنت الحكاية.</p>
+            <div class="flex justify-center gap-4 text-gray-400">
+                <a href="https://www.instagram.com/focus.t.e?igsh=ZmNxamRoOGM5MTcx" class="hover:text-white transition">Instagram</a>
+                <a href="https://www.facebook.com/share/19nNws1TQb/?mibextid=wwXIfr" class="hover:text-white transition">Facebook</a>
+                <a href="https://www.tiktok.com/@focus.thes?_r=1&_t=ZS-93qMQuFQl77" class="hover:text-white transition">TikTok</a>
+            </div>
+            <p class="text-zinc-700 text-sm mt-8">&copy; 2026 Focus Brand. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal Overlay -->
+    <div id="cart-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+        
+        <!-- Cart Panel -->
+        <div class="absolute left-0 bottom-0 top-0 w-full sm:w-96 bg-zinc-900 border-r border-zinc-800 shadow-2xl transform transition-transform duration-300 translate-x-full md:translate-x-0" id="cart-panel">
+            <div class="flex flex-col h-full">
+                <!-- Header -->
+                <div class="p-5 border-b border-zinc-800 flex justify-between items-center">
+                    <h3 class="text-xl font-bold flex items-center gap-2">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i> سلة المشتريات
+                    </h3>
+                    <button onclick="toggleCart()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Items -->
+                <div class="flex-1 overflow-y-auto p-5" id="cart-items">
+                    <!-- Cart items will be injected here -->
+                    <div class="text-center text-gray-500 mt-20">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
+                        <p>السلة فارغة حالياً</p>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="p-5 border-t border-zinc-800 bg-zinc-900">
+                    <div class="flex justify-between items-center mb-4 text-lg font-bold">
+                        <span>الإجمالي:</span>
+                        <span id="cart-total">0 ج.م</span>
+                    </div>
+                    <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> إتمام الطلب عبر واتساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-white text-black px-6 py-3 rounded-full shadow-xl z-[70] transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none flex items-center gap-2 font-bold">
+        <i data-lucide="check-circle" class="text-green-600 w-5 h-5"></i>
+        تمت الإضافة للسلة
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // State
+        let cart = [];
+        const PHONE_NUMBER = "201022093560"; // *** ضع رقم الواتساب الخاص بك هنا بدلاً من الاصفار ***
+        
+        
+        const cartModal = document.getElementById('cart-modal');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCountBadge = document.getElementById('cart-count');
+        const cartTotalEl = document.getElementById('cart-total');
+        const toast = document.getElementById('toast');
+
+        
+        function toggleCart() {
+            const isHidden = cartModal.classList.contains('hidden');
+            if (isHidden) {
+                cartModal.classList.remove('hidden');
+                
+            } else {
+                cartModal.classList.add('hidden');
+            }
+        }
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast();
+        }
+
+        
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+       
+        function updateCartUI() {
+            
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountBadge.innerText = totalCount;
+            
+            if (totalCount > 0) {
+                cartCountBadge.classList.remove('scale-0');
+            } else {
+                cartCountBadge.classList.add('scale-0');
+            }
+
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotalEl.innerText = total + ' ج.م';
+
+           
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center text-gray-500 mt-20">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
+                        <p>السلة فارغة حالياً</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center mb-4 bg-zinc-800/50 p-3 rounded-lg border border-zinc-800">
+                    <div>
+                        <h5 class="font-bold text-sm">${item.name}</h5>
+                        <p class="text-xs text-gray-400">${item.price} ج.م × ${item.quantity}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-green-400">${item.price * item.quantity}</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-400 p-1">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+       
+        function showToast() {
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-20px]');
+            }, 2000);
+        }
+
+        
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("السلة فارغة!");
+                return;
+            }
+
+            let message = "مرحباً Focus، أرغب في طلب المنتجات التالية:0";
+            let total = 0;
+
+            cart.forEach(item => {
+                message += `- ${item.name} (عدد: ${item.quantity})%0a`;
+                total += item.price * item.quantity;
+            });
+
+            message += `%0aالإجمالي: ${total} جنيه مصري.يرجى تأكيد الطلب.`;
+
+            const url = `https://wa.me/${PHONE_NUMBER}?text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
